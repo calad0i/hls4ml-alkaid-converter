@@ -1,0 +1,56 @@
+[build-system]
+build-backend = "setuptools.build_meta"
+
+requires = ["setuptools>=67.8", "setuptools-scm>=8"]
+
+[project]
+name = "hls4ml-alkaid-converter"
+description = "alkaid provider for hls4ml"
+readme = "README.md"
+keywords = ["alkaid", "hls4ml"]
+license = "LGPL-3.0-or-later"
+authors = [{ name = "Chang Sun", email = "chsun@cern.ch" }]
+requires-python = ">=3.10"
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+]
+dynamic = ["version"]
+
+dependencies = ["alkaid", "hls4ml"]
+urls.repository = "https://github.com/calad0i/hls4ml-alkaid-converter"
+
+entry-points."alir_tracer.plugins".hls4ml = "hls4ml_alkaid_converter.parser:hls4mlTracer"
+
+[tool.setuptools]
+packages = ["hls4ml_alkaid_converter"]
+include-package-data = true
+package-dir = { "" = "src" }
+
+[tool.setuptools_scm]
+write_to = "src/hls4ml_alkaid_converter/_version.py"
+
+[tool.ruff]
+target-version = "py310"
+
+line-length = 130
+indent-width = 4
+
+include = ["src/hls4ml_alkaid_converter/**/*.py"]
+
+format.indent-style = "space"
+format.quote-style = "single"
+format.skip-magic-trailing-comma = false
+format.docstring-code-line-length = 130
+format.docstring-code-format = true
+lint.select = ["E", "F", "F401", "I", "W"]
+lint.ignore = ["E501", "E731", "E741", "F403", "F405"]
+lint.explicit-preview-rules = true
+lint.fixable = ["ALL"]
+lint.unfixable = []
